@@ -7,9 +7,13 @@
 <meta name="description" content="AI-креативный продюсер. AI-сериалы, реклама и графика: на потоке и вручную.">
 <meta property="og:title" content="GEOHAX · AI producer">
 <meta property="og:description" content="AI Creative Producer. AI series, advertising and graphics, at volume and by hand.">
-<meta property="og:image" content="media/yt-qZhtvaZexGM.jpg">
+<meta property="og:image" content="https://geohax.pro/media/yt-qZhtvaZexGM.jpg">
+<meta property="og:url" content="https://geohax.pro/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C8FF3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap');
+  
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1087,6 +1091,7 @@
   .series .s-text { grid-column:1 / 5; display:flex; flex-direction:column; }
   .series .s-text .lead { margin-top:32px; }
   .srs { grid-column:5 / 13; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap); align-items:start; }
+  .series .s-text .s-br { margin-top:16px; color:#fff; }
   .s-fact { margin-top:28px; display:flex; align-items:baseline; gap:12px; }
   .s-fact b { font-family:var(--mono); font-weight:500; font-size:28px; letter-spacing:-0.03em; }
   .s-fact span { font-size:13px; letter-spacing:0.02em; color:var(--ink3); }
@@ -1111,7 +1116,13 @@
   .grp-c { display:grid; gap:var(--gap); align-items:start; }
   /* 27.12, Гео «слишком мелко, развернуть»: генерация 2 больших + 3, графика 2 больших, всё на полную ширину */
   .grp-c { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:28px; } .grp-c .cc { grid-column:span 3; } .g5 .cc:nth-child(n+3) { grid-column:span 2; }
-  .g6 { width:100%; max-width:604px; margin:0 auto; } .g6 .grp-c { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* 28.12, Гео: графика «помельче» — две карточки той же ширины, что нижний ряд генерации */
+  .g2 { width:calc((200% - var(--gap)) / 3); margin:0 auto; } .g2 .grp-c .cc { grid-column:span 3; }
+  /* игры: слева про контент-завод, справа ролики-референсы */
+  .ig { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); align-items:center; }
+  .ig-t { grid-column:1 / 6; } .ig-l { font-family:var(--mono); font-weight:500; font-size:clamp(20px,1.9vw,28px); line-height:1.25; letter-spacing:-0.015em; text-wrap:balance; }
+  .ig-t .lead { margin-top:18px; }
+  .g6 { grid-column:7 / 13; width:100%; max-width:604px; margin:0 0 0 auto; } .g6 .grp-c { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .grp-t { text-align:center; padding:0 12px; }
   .grp-t b { display:block; font-family:var(--mono); font-weight:500; font-size:22px; letter-spacing:-0.01em; color:#fff; }
   .grp-t span { display:block; margin-top:6px; font-size:15px; line-height:1.45; color:var(--ink2); text-wrap:balance; }
@@ -1174,11 +1185,14 @@
   .about { row-gap:0; }
   .ab-k { grid-column:1 / 13; font-family:var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--ink3); margin-bottom:24px; }
   .ab-h { grid-column:1 / 9; grid-row:2; font-family:var(--mono); font-weight:400; font-size:clamp(34px,4.6vw,72px); line-height:1.08; letter-spacing:-0.02em; overflow-wrap:anywhere; }
-  .ab-p { grid-row:3; margin-top:56px; }
+  .ab-i { grid-column:1 / 9; grid-row:3; margin-top:40px; font-size:clamp(18px,1.6vw,23px); line-height:1.5; color:#fff; text-wrap:pretty; }
+  .ab-w { grid-row:4; margin-top:36px; padding-top:20px; border-top:1px solid var(--line); } .ab-w.a { grid-column:1 / 5; } .ab-w.b { grid-column:5 / 9; }
+  .ab-w .why-d { font-size:15px; max-width:42ch; } button.lk { background:none; border:0; border-bottom:1px solid rgba(255,255,255,0.3); padding:0; font:inherit; cursor:pointer; }
+  .ab-p { grid-row:5; margin-top:40px; }
   .ab-p.a { grid-column:1 / 5; } .ab-p.b { grid-column:5 / 9; }
   .ab-p p { font-size:15px; line-height:1.7; color:var(--ink2); margin-bottom:16px; overflow-wrap:anywhere; }
   .ab-p p.hl { color:#fff; }
-  .ab-s { grid-column:9 / 13; grid-row:2 / 4; display:flex; flex-direction:column; }
+  .ab-s { grid-column:9 / 13; grid-row:2 / 6; display:flex; flex-direction:column; }
   .ab-s .stat { padding:20px 0 28px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:16px; }
   .ab-s .stat:first-child { padding-top:0; border-top:0; }
   .stat-n { font-family:var(--mono); font-size:clamp(56px,6.4vw,104px); line-height:0.85; letter-spacing:-0.04em; }
@@ -1221,7 +1235,8 @@
     .ab-h { grid-column:1 / 13; }
     .ab-s { grid-column:1 / 13; grid-row:3; margin-top:48px; padding-top:24px; border-top:1px solid var(--line); }
     .ab-s .stat, .ab-s .stat:first-child { border-top:0; padding:0; flex-direction:row; align-items:baseline; gap:16px; }
-    .ab-p { grid-row:4; margin-top:48px; }
+    .ab-i { grid-column:1 / 13; grid-row:4; } .ab-w { grid-row:5; } .ab-w.a { grid-column:1 / 7; } .ab-w.b { grid-column:7 / 13; }
+    .ab-p { grid-row:6; margin-top:40px; }
     .ab-p.a { grid-column:1 / 7; } .ab-p.b { grid-column:7 / 13; }
   }
   /* телефон: сетка из двух колонок, крупные кадры во всю ширину экрана */
@@ -1229,7 +1244,8 @@
     .wrap { padding-top:24px; }
     .cg { row-gap:36px; }
     .grp-c { grid-template-columns:minmax(0,1fr); row-gap:20px; } .grp-c .cc, .g5 .cc:nth-child(n+3) { grid-column:auto; }
-    .g6 .grp-c { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .g6 .tile-s { font-size:12px; line-height:1.3; }
+    .g6 .grp-c, .g2 .grp-c { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .g2 { width:100%; } .g2 .grp-c .cc { grid-column:auto; } .g2 .tile-t { font-size:14px; }
+    .ig { grid-template-columns:minmax(0,1fr); row-gap:28px; } .ig > * { grid-column:auto; } .ig-t { order:2; } .ig-t .s-fact { margin-top:18px; } .g2 .cc .tile-play { width:26px !important; height:26px !important; left:8px !important; bottom:8px !important; } .g6 .tile-s { font-size:12px; line-height:1.3; }
     .grp-t span { font-size:14px; }
     .head.adh { margin-bottom:24px; }
     .cc .tile-play { left:12px !important; bottom:12px !important; width:34px !important; height:34px !important; } .cc .tile-play svg { width:12px; height:12px; }
@@ -1240,7 +1256,7 @@
     .lead { font-size:16px; max-width:none; }
     .series .s-text { display:contents; }
     .series .s-text > * { grid-column:1 / -1; }
-    .series .s-text .sh { order:1; } .series .s-text .lead { order:2; margin-top:8px; margin-bottom:12px; }
+    .series .s-text .sh { order:1; } .series .s-text .lead { order:2; margin-top:8px; margin-bottom:0; } .series .s-text .s-br { margin-top:0; margin-bottom:12px; }
     .srs { order:3; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); } .srs .tile-s { font-size:12px; line-height:1.3; }
     .s-fact { order:4; margin-top:0; }
     .why { margin-top:56px; row-gap:28px; }
@@ -1259,6 +1275,7 @@
     .ab-k { margin-bottom:16px; }
     .ab-s { margin-top:36px; }
     .stat-n { font-size:64px; } .stat-l { font-size:13px; }
+    .ab-i { margin-top:32px; } .ab-w { margin-top:28px; } .ab-w .why-d { max-width:none; }
     .ab-p { margin-top:36px; } .ab-p.b { margin-top:0; }
     .lang { margin-left:0; } .lang button { font-size:11px; padding:7px 9px; }
     #emailBtn { font-size:10px; letter-spacing:0.1em; padding-left:10px; padding-right:10px; white-space:nowrap; }
@@ -1278,7 +1295,9 @@
   /* Сбер: макеты в родных пропорциях, ниже съёмка */
   .sb-logo { display:flex; align-items:center; flex-wrap:wrap; gap:12px 28px; } .sb-logo img { display:block; height:1.05em; width:auto; }
   .sb-h { font-size:13px; color:var(--ink2); margin:28px 0 12px; }
-  .sb-a { display:grid; grid-template-columns:minmax(0,81fr) minmax(0,256fr); gap:var(--gap); align-items:end; }
+  /* 28.12, Гео «слишком огромный»: башня, стадион и съёмка одним рядом одной высоты */
+  .sb-a { display:grid; grid-template-columns:minmax(0,81fr) minmax(0,256fr) minmax(0,256fr); column-gap:var(--gap); align-items:start; } .sb-a .sb-h:first-child { grid-column:1 / 3; }
+  .sb-a .tile-t { font-size:14px; }
   .sb-d { max-width:62ch; line-height:1.5; } .head + .sb-s { margin-top:28px; }
   .sb-s { display:block; width:100%; min-width:0; padding:0; border:0; background:none; color:#fff; font:inherit; text-align:left; cursor:pointer; }
   .sb-m { display:block; overflow:hidden; background:#000; outline:1px solid rgba(255,255,255,0.09); aspect-ratio:var(--r); }
@@ -1287,7 +1306,8 @@
   .sb-s:focus-visible .sb-m { outline:2px solid var(--gold); outline-offset:4px; }
   .sb-r { display:block; width:100%; } .sb-r .tile-c { min-height:0; padding-top:10px; padding-bottom:0; } .sb-s .tile-s { white-space:nowrap; }
   @media (max-width: 699px) {
-    .sb-a { grid-template-columns:minmax(0,1fr); }
+    /* телефон: башня слева на два ряда, стадион и съёмка справа */
+    .sb-a { grid-template-columns:minmax(0,40fr) minmax(0,60fr); column-gap:10px; } .sb-a .sb-h:nth-child(2) { display:none; } .sb-a .sb-s:nth-child(3) { grid-row:2 / 4; } .sb-a .sb-s .tile-c { padding-bottom:10px; } .sb-a .tile-t { font-size:13px; }
     /* 11:1 на телефоне превратилась бы в нитку: полоса выше экрана по ширине, камера сама едет вдоль неё */
     .sb-m.strip { aspect-ratio:auto; height:104px; }
     .sb-m.strip video { width:auto; height:104px; max-width:none; aspect-ratio:var(--r); animation:sb-pan 16s ease-in-out infinite alternate; }
@@ -1355,7 +1375,7 @@
 
 <section id="hero">
   <div class="hero-video-wrap">
-    <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   </div>
   <div class="hero-bg-anim"></div>
   <div class="hero-gradient"></div>
@@ -1380,51 +1400,54 @@
     <span class="br" aria-hidden="true"><svg class="e" viewBox="0 0 10 14"><path d="M0.6 13.4 C0.6 9.2 3.6 7.5 10 7.5"/></svg><i></i><svg class="k" viewBox="0 0 24 14"><path d="M0 7.5 C7 7.5 11 5.2 12 0.8 C13 5.2 17 7.5 24 7.5"/></svg><i></i><svg class="e" viewBox="0 0 10 14"><path d="M9.4 13.4 C9.4 9.2 6.4 7.5 0 7.5"/></svg></span>
     <div class="grp-c">
     <button type="button" class="tile cc rv" style="--d:0s" onclick="openModal('zameskino')" data-pv="media/pv_zameskino.mp4" data-c="zameskino">
-      <span class="tile-m"><img src="media/kino_tile.jpg" alt="Cinema" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/kino_tile.webp" alt="Cinema" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="zameskino">Кино</span></span>
     </button>
     <button type="button" class="tile cc rv" style="--d:0.05s" onclick="openModal('elvane')" data-pv="media/pv_elvane.mp4" data-c="elvane">
-      <span class="tile-m"><img src="media/elvane_tile.jpg" alt="ELVANE" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/elvane_tile.webp" alt="ELVANE" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t">ELVANE</span></span>
     </button>
     <button type="button" class="tile cc rv" style="--d:0.1s" onclick="openModal('supreme')" data-pv="media/pv_supreme.mp4" data-c="supreme">
-      <span class="tile-m"><img src="media/supreme_card.jpg" alt="Supreme" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/supreme_card.webp" alt="Supreme" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t">SUPREME</span></span>
     </button>
     <button type="button" class="tile cc rv" style="--d:0.15s" onclick="openModal('magnit')" data-pv="media/pv_magnit.mp4" data-c="magnit">
-      <span class="tile-m"><img src="media/magnit.jpg" alt="Magnit" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/magnit.webp" alt="Magnit" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="magnit">Магнит</span></span>
     </button>
     <button type="button" class="tile cc rv" style="--d:0.2s" onclick="openModal('krylya')" data-pv="media/pv_krylya.mp4" data-c="krylya">
-      <span class="tile-m"><img src="media/krylya_tile.jpg" alt="Golden Wings" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/krylya_tile.webp" alt="Golden Wings" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="krylya">Золотые Крылья</span></span>
     </button>
     </div>
    </div>
+   <div class="ig">
+    <div class="ig-t"><p class="ig-l rv" data-i="ig_l">Это <span class="ac">контент-завод</span>: потоковое производство креативов для мобильных приложений.</p><p class="lead rv" style="--d:.06s" data-i="ig_p">Ролики здесь как референс. Под любое приложение, игру или другой продукт разработаю пайплайн, по которому креативы создаются в полуавтоматическом режиме.</p><p class="s-fact rv" style="--d:.12s"><b data-i="ig_n">От сотен</b><span data-i="ig_nl">единиц контента в неделю</span></p></div>
    <div class="grp g6 rv">
     <p class="grp-t"><b data-i="ig_t">Игры</b><span data-i="ig_d">Реклама мобильных игр. Под каждую свой мир, интерфейс и управление.</span></p>
     <span class="br" aria-hidden="true"><svg class="e" viewBox="0 0 10 14"><path d="M0.6 13.4 C0.6 9.2 3.6 7.5 10 7.5"/></svg><i></i><svg class="k" viewBox="0 0 24 14"><path d="M0 7.5 C7 7.5 11 5.2 12 0.8 C13 5.2 17 7.5 24 7.5"/></svg><i></i><svg class="e" viewBox="0 0 10 14"><path d="M9.4 13.4 C9.4 9.2 6.4 7.5 0 7.5"/></svg></span>
     <div class="grp-c">
     <button type="button" class="tile v rv" style="--d:0.05s" onclick="openModal('igra1')" data-pv="media/pv_igra_kaktus.mp4">
-      <span class="tile-m"><img src="media/igra_kaktus.jpg" alt="Crystal Knockout game ad" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/igra_kaktus.webp" alt="Crystal Knockout game ad" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t">CRYSTAL KNOCKOUT</span><span class="tile-s" data-i="ig_meta">AI-реклама · мобильная игра</span></span>
     </button>
     <button type="button" class="tile v rv" style="--d:0.1s" onclick="openModal('igra2')" data-pv="media/pv_igra_yeti.mp4">
-      <span class="tile-m"><img src="media/igra_yeti.jpg" alt="Yeti Spin game ad" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/igra_yeti.webp" alt="Yeti Spin game ad" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t">YETI SPIN</span><span class="tile-s" data-i="ig_meta">AI-реклама · мобильная игра</span></span>
     </button>
     </div>
+   </div>
    </div>
    <div class="grp g2 rv">
     <p class="grp-t"><b data-i="gr_t">Графика</b><span data-i="gr_d">Никакой генерации. Каждый элемент под контролем, каждая деталь доведена.</span></p>
     <span class="br" aria-hidden="true"><svg class="e" viewBox="0 0 10 14"><path d="M0.6 13.4 C0.6 9.2 3.6 7.5 10 7.5"/></svg><i></i><svg class="k" viewBox="0 0 24 14"><path d="M0 7.5 C7 7.5 11 5.2 12 0.8 C13 5.2 17 7.5 24 7.5"/></svg><i></i><svg class="e" viewBox="0 0 10 14"><path d="M9.4 13.4 C9.4 9.2 6.4 7.5 0 7.5"/></svg></span>
     <div class="grp-c">
     <button type="button" class="tile cc rv" style="--d:0.15s" onclick="openModal('tbank')" data-pv="media/pv_tbank.mp4" data-c="tbank">
-      <span class="tile-m"><img src="media/particles_tbank_tile.jpg" alt="T-Bank" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/particles_tbank_tile.webp" alt="T-Bank" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="tbank">Т-Банк</span></span>
     </button>
     <button type="button" class="tile cc rv" style="--d:0.2s" onclick="openModal('plati')" data-pv="media/pv_plati.mp4" data-c="plati">
-      <span class="tile-m"><img src="media/particles_plati_tile.jpg" alt="Plati po vsemu miru" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/particles_plati_tile.webp" alt="Plati po vsemu miru" width="1280" height="720" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="plati">Плати по всему миру</span></span>
     </button>
     </div>
@@ -1437,22 +1460,24 @@
  <div class="wrap">
   <div class="g head adh"><header class="sh hd-t rv"><h2 class="st sb-logo"><img src="media/sber_logo.png" alt="Сбер" width="560" height="153"><span data-i="sb_n">Умное кольцо</span></h2><p class="sd sb-d" data-i="sb_d">Концептуальная моушн-графика на заказ. Одна история про умное кольцо, поставленная отдельно под каждое из трёх зданий в Москве. Из тысяч светящихся точек собираются зевающие люди, график сна и само кольцо.</p></header></div>
    <button type="button" class="sb-s rv" style="--d:0s;--r:3232/288" onclick="openModal('sber_oktyabr')">
-    <span class="sb-m strip"><video data-src="media/pv_sber_oktyabr.mp4" poster="media/sber_oktyabr.jpg" width="3232" height="288" data-t="1.5" muted loop playsinline preload="none"></video></span>
+    <span class="sb-m strip"><video data-src="media/pv_sber_oktyabr.mp4" data-poster="media/sber_oktyabr.webp" width="3232" height="288" muted loop playsinline preload="none"></video></span>
     <span class="tile-c"><span class="tile-t" data-i="sb_o">Кинотеатр «Октябрь»</span><span class="tile-s">3232 × 288</span></span>
    </button>
-  <p class="sb-h rv" data-i="sb_a">Макеты на зданиях</p>
   <div class="sb-a">
+   <p class="sb-h rv" data-i="sb_a">Макеты на зданиях</p><p class="sb-h rv" data-i="sb_b">В жизни</p>
    <button type="button" class="sb-s rv" style="--d:0s;--r:1080/1920" onclick="openModal('sber_maket_bashnya')">
-    <span class="sb-m"><video data-src="media/pv_sber_maket_bashnya.mp4" poster="media/sber_maket_bashnya.jpg" width="1080" height="1920" data-t="23" muted loop playsinline preload="none"></video></span>
+    <span class="sb-m"><video data-src="media/pv_sber_maket_bashnya.mp4" data-poster="media/sber_maket_bashnya.webp" width="1080" height="1920" muted loop playsinline preload="none"></video></span>
     <span class="tile-c"><span class="tile-t" data-i="sb_b2">Останкинская башня</span></span>
    </button>
-   <button type="button" class="sb-s rv" style="--d:0.12s;--r:1920/1080" onclick="openModal('sber_maket_luzhniki')">
-    <span class="sb-m"><video data-src="media/pv_sber_maket_luzhniki.mp4" poster="media/sber_maket_luzhniki.jpg" width="1920" height="1080" data-t="14" muted loop playsinline preload="none"></video></span>
+   <button type="button" class="sb-s rv" style="--d:0.08s;--r:1920/1080" onclick="openModal('sber_maket_luzhniki')">
+    <span class="sb-m"><video data-src="media/pv_sber_maket_luzhniki.mp4" data-poster="media/sber_maket_luzhniki.webp" width="1920" height="1080" muted loop playsinline preload="none"></video></span>
     <span class="tile-c"><span class="tile-t" data-i="sb_l">Стадион «Лужники»</span></span>
    </button>
+   <button type="button" class="sb-s rv" style="--d:0.16s;--r:1920/1080" onclick="openModal('sber_real')">
+    <span class="sb-m"><video data-src="media/pv_sber_real.mp4" data-poster="media/sber_real.webp" width="1920" height="1080" muted loop playsinline preload="none"></video></span>
+    <span class="tile-c"><span class="tile-t" data-i="sb_r">Съёмка на площадках</span></span>
+   </button>
   </div>
-  <p class="sb-h rv" data-i="sb_b">В жизни</p>
-  <button type="button" class="tile sb-r rv" onclick="openModal('sber_real')"><span class="tile-m"><img src="media/sber_real.jpg" alt="Sber" width="1920" height="1080" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="tile-c"><span class="tile-t" data-i="sb_r">Съёмка на площадках</span></span></button>
  </div>
 </section>
 
@@ -1484,24 +1509,25 @@
   <div class="g series">
     <div class="s-text">
       <header class="sh rv"><h2 class="st" data-i="n_series">Сериалы</h2><p class="sd" data-i="s1_desc">Примеры того, что можно делать</p></header>
-      <p class="lead rv" style="--d:.08s" data-i="s1_lead">Вертикальные AI-драмы для Instagram и TikTok. Производство можно поставить на поток. Генерация бывает автоматической и полуавтоматической, от этого зависит качество. Собираю процесс под любой бюджет.</p>
+      <p class="lead rv" style="--d:.08s" data-i="s1_lead">Вертикальные AI-драмы для Instagram и TikTok. Сериалы тоже можно поставить на поток. Генерация бывает автоматической и полуавтоматической, от этого зависит качество. Собираю процесс под любой бюджет.</p>
+      <p class="lead s-br rv" style="--d:.12s" data-i="s1_br">Есть хитрый ход: сериал может продвигать бренд. <span class="ac">Продукт встраиваю прямо в сюжет</span>, и он становится частью истории.</p>
       <p class="s-fact rv" style="--d:.16s"><b>100+</b><span data-i="st2">сезонов AI-сериалов</span></p>
     </div>
     <div class="srs">
     <button type="button" class="tile v rv" style="--d:0.1s" onclick="openModal('serial5')" data-pv="media/pv_serial5.mp4">
-      <span class="tile-m"><img src="media/serial_5.jpg" alt="AI series 1" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/serial_5.webp" alt="AI series 1" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="ex1">Пример 1</span><span class="tile-s" data-i="ex1_meta">AI-сериал · романтика</span></span>
     </button>
     <button type="button" class="tile v rv" style="--d:0.18s" onclick="openModal('mult1')" data-pv="media/pv_mult_1.mp4">
-      <span class="tile-m"><img src="media/mult_1.jpg" alt="AI animated series 1" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/mult_1.webp" alt="AI animated series 1" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="ex2">Пример 2</span><span class="tile-s" data-i="mult_meta">AI-мульт · романтика</span></span>
     </button>
     <button type="button" class="tile v rv" style="--d:0.26s" onclick="openModal('mult2')" data-pv="media/pv_mult_2.mp4">
-      <span class="tile-m"><img src="media/mult_2.jpg" alt="AI animated series 2" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/mult_2.webp" alt="AI animated series 2" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="ex3">Пример 3</span><span class="tile-s" data-i="mult_meta">AI-мульт · романтика</span></span>
     </button>
     <button type="button" class="tile v rv" style="--d:0.34s" onclick="openModal('serial4')" data-pv="media/pv_serial4.mp4">
-      <span class="tile-m"><img src="media/serial_4.jpg" alt="AI series 4" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="tile-m"><img src="media/serial_4.webp" alt="AI series 4" width="720" height="1280" loading="lazy" decoding="async"><span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="tile-c"><span class="tile-t" data-i="ex4">Пример 4</span><span class="tile-s" data-i="ex4_meta">AI-сериал · драма</span></span>
     </button>
     </div>
@@ -1523,7 +1549,10 @@
     <div class="ab-s rv" style="--d:.1s">
       <div class="stat"><span class="stat-n">8+</span><span class="stat-l" data-i="st1">лет в продакшене</span></div>
     </div>
-    <div class="ab-p a rv"><p class="hl" data-i="ab_p0">Сейчас мало снять один ролик и ждать, что он залетит. Чтобы найти вирусный, нужно <span class="ac">много вариаций</span>, и каждая должна быть по-настоящему качественной. Поэтому я строю <span class="ac">контент-заводы</span>: массовое производство рекламных креативов и сериалов. Второй режим: ручная работа, продуманные штучные кейсы, где каждый кадр собран под задачу.</p><p data-i="ab_p1">8 лет в продакшене. Монтирую и режиссирую шоу для крупных YouTube-блогеров, работал с продюсерами в больших продакшенах и на реалити-шоу. Выпуски набирали по 5–6 миллионов просмотров.</p></div>
+    <p class="ab-i rv" data-i="ab_p0">Современный маркетинг завязан на гипотезах: проверить нужно <span class="ac">очень много</span>, чтобы одна сработала. Но в какой-то момент нужен именно <span class="ac">качественный контент</span>. Отсюда два подхода, и я делаю и то и другое.</p>
+    <div class="ab-w a rv"><h3 class="why-t" data-i="w1_t">Брать качеством</h3><p class="why-d" data-i="w1_d">Сильная идея и ручная работа, где каждый кадр собран под задачу. Так сделаны <button type="button" class="lk" onclick="openModal('zameskino')">викинги</button> и <button type="button" class="lk" onclick="openModal('elvane')">работы с недвижимостью</button>.</p></div>
+    <div class="ab-w b rv" style="--d:.08s"><h3 class="why-t" data-i="w2_t">Брать потоком</h3><p class="why-d" data-i="w2_d">Контент-завод: много вариаций рекламных креативов и сериалов. Так можно проверить больше гипотез и найти ту, что сработает.</p></div>
+    <div class="ab-p a rv"><p data-i="ab_p1">8 лет в продакшене. Монтирую и режиссирую шоу для крупных YouTube-блогеров, работал с продюсерами в больших продакшенах и на реалити-шоу. Выпуски набирали по 5–6 миллионов просмотров.</p></div>
     <div class="ab-p b rv" style="--d:.08s"><p data-i="ab_p2">Параллельно делаю AI-сериалы и рекламу. Сделал <strong style="color:#fff;">100+ сезонов</strong> AI-сериалов.</p><p data-i="ab_p3">Захожу в продакшн и ускоряю выпуск в 10 раз. Так было в продакшене мобильных игр и в AI-сериалах. Руководил командами до 9 человек.</p><p class="hl" data-i="ab_p4">Беру проектную работу: сериалы, реклама, креатив и автоматизация производства.</p></div>
   </div>
  </div>
@@ -1561,7 +1590,7 @@
 
 <script>
 // ─── ЯЗЫК ────────────────────────────────────────────────────
-const I18N = {"ru": {"doc_title": "GEOHAX · AI-креативный продюсер", "doc_desc": "AI-креативный продюсер. AI-сериалы, реклама и графика: на потоке и вручную.", "hero_sub": "AI-креативный продюсер", "scroll": "Листать", "n_start": "Старт", "n_series": "Сериалы", "n_ads": "Реклама", "ads_desc": "С кем работал", "gen_t": "Генерация", "gen_d": "Идея, сценарий и перформанс мои. Нейросети только снимают.", "gr_t": "Графика", "gr_d": "Никакой генерации. Каждый элемент под контролем, каждая деталь доведена.", "ig_t": "Игры", "ig_d": "Реклама мобильных игр. Под каждую свой мир, интерфейс и управление.", "ig_meta": "AI-реклама · мобильная игра", "two": "2 ролика", "tbank": "Т-Банк", "plati": "Плати по всему миру", "n_appr": "Подход", "n_about": "Обо мне", "n_contact": "Контакты", "s1_desc": "Примеры того, что можно делать", "s1_lead": "Вертикальные AI-драмы для Instagram и TikTok. Производство можно поставить на поток. Генерация бывает автоматической и полуавтоматической, от этого зависит качество. Собираю процесс под любой бюджет.", "ex1": "Пример 1", "ex2": "Пример 2", "ex3": "Пример 3", "ex4": "Пример 4", "ex4_meta": "AI-сериал · драма", "mult_meta": "AI-мульт · романтика", "ex1_meta": "AI-сериал · романтика", "magnit": "Магнит", "sb_t": "Сбер · Умное кольцо", "sb_n": "Умное кольцо", "sb_d": "Концептуальная моушн-графика на заказ. Одна история про умное кольцо, поставленная отдельно под каждое из трёх зданий в Москве. Из тысяч светящихся точек собираются зевающие люди, график сна и само кольцо.", "sb_a": "Макеты на зданиях", "sb_b": "В жизни", "sb_o": "Кинотеатр «Октябрь»", "sb_l": "Стадион «Лужники»", "sb_o2": "кинотеатр «Октябрь»", "sb_b2": "Останкинская башня", "sb_r": "Съёмка на площадках", "krylya": "Золотые Крылья", "zameskino": "Кино", "s5_desc": "Почему это работает", "a1_t": "Отработанный пайплайн", "a1_d": "Точный процесс, проверенный на потоке: от идеи до готового ролика без простоев и переделок.", "a2_t": "Под метрики удержания", "a2_d": "Пайплайн выстроен под hook rate, hold rate и CTR. Первые секунды собираются под удержание.", "a3_t": "Охваты", "a3_d": "Сериалы собирают охваты в Instagram и TikTok.", "ab_name": "Георгий Крутский &nbsp;/&nbsp; George", "ab_h": "На потоке<br>и вручную.", "ab_p0": "Сейчас мало снять один ролик и ждать, что он залетит. Чтобы найти вирусный, нужно <span class=\"ac\">много вариаций</span>, и каждая должна быть по-настоящему качественной. Поэтому я строю <span class=\"ac\">контент-заводы</span>: массовое производство рекламных креативов и сериалов. Второй режим: ручная работа, продуманные штучные кейсы, где каждый кадр собран под задачу.", "ab_p1": "8 лет в продакшене. Монтирую и режиссирую шоу для крупных YouTube-блогеров, работал с продюсерами в больших продакшенах и на реалити-шоу. Выпуски набирали по 5–6 миллионов просмотров.", "ab_p2": "Параллельно делаю AI-сериалы и рекламу. Сделал <strong style=\"color:#fff;\">100+ сезонов</strong> AI-сериалов.", "ab_p3": "Захожу в продакшн и ускоряю выпуск в 10 раз. Так было в продакшене мобильных игр и в AI-сериалах. Руководил командами до 9 человек.", "ab_p4": "Беру проектную работу: сериалы, реклама, креатив и автоматизация производства.", "st1": "лет в продакшене", "st2": "сезонов AI-сериалов", "n_sber": "Сбер", "n_edit": "Монтаж", "ed_desc": "Режиссёр монтажа · 2017–2026", "ed_lead": "Монтирую и режиссирую шоу для YouTube: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. Отвечаю не только за монтаж: придумываю формат, работаю на площадке, собираю визуальный язык шоу. Делал рекламные ролики для ВКонтакте и Rutube.", "ed1": "Шоу · 6,4 млн просмотров", "ed1_meta": "Монтаж · режиссура", "ed_shoot": "Съёмка и монтаж", "c_label": "Проектная работа", "c_title": "Обсудим<br>ваш проект.", "close": "✕ &nbsp; Закрыть", "copied": "✓ Скопировано"}, "en": {"doc_title": "GEOHAX · AI Creative Producer", "doc_desc": "AI Creative Producer. AI series, advertising and graphics, at volume and by hand.", "hero_sub": "AI Creative Producer", "scroll": "Scroll", "n_start": "Intro", "n_series": "Series", "n_ads": "Advertising", "ads_desc": "Who I have worked with", "gen_t": "Generation", "gen_d": "The idea, script and performance are mine. AI just shoots it.", "gr_t": "Motion graphics", "gr_d": "No generation. Every element is controlled, every detail polished.", "ig_t": "Games", "ig_d": "Ads for mobile games. Each one gets its own world, interface and controls.", "ig_meta": "AI ad · mobile game", "two": "2 videos", "tbank": "T-Bank", "plati": "Plati po vsemu miru", "n_appr": "Approach", "n_about": "About", "n_contact": "Contact", "s1_desc": "Examples of what can be done", "s1_lead": "Vertical AI dramas for Instagram and TikTok. Production can run as a pipeline. Generation is either automatic or semi-automatic, and that sets the quality. I build the process for any budget.", "ex1": "Example 1", "ex2": "Example 2", "ex3": "Example 3", "ex4": "Example 4", "ex4_meta": "AI series · drama", "mult_meta": "AI animation · romance", "ex1_meta": "AI series · romance", "magnit": "Magnit", "sb_t": "Sber · Smart ring", "sb_n": "Smart ring", "sb_d": "Custom concept motion graphics. One story about a smart ring, staged individually for each of three Moscow buildings. Thousands of glowing dots form yawning people, a sleep chart and the ring itself.", "sb_a": "Building mockups", "sb_b": "In real life", "sb_o": "Oktyabr cinema", "sb_l": "Luzhniki Stadium", "sb_o2": "Oktyabr cinema", "sb_b2": "Ostankino Tower", "sb_r": "Filmed on location", "krylya": "Golden Wings", "zameskino": "Cinema", "s5_desc": "Why it works", "a1_t": "A proven pipeline", "a1_d": "A precise process tested at volume: from idea to finished video without idle time or rework.", "a2_t": "Built for retention", "a2_d": "The pipeline is built around hook rate, hold rate and CTR. The first seconds are crafted to hold attention.", "a3_t": "Reach", "a3_d": "The series pull reach on Instagram and TikTok.", "ab_name": "Georgiy Krutskiy &nbsp;/&nbsp; George", "ab_h": "At volume<br>and by hand.", "ab_p0": "One video is no longer enough to go viral. To find the one that takes off, you need <span class=\"ac\">lots of variations</span>, and every one of them has to be genuinely good. So I build <span class=\"ac\">content factories</span>: mass production of ad creatives and series. The other mode is hand-made work: carefully thought-out one-off pieces where every shot is built for the brief.", "ab_p1": "8 years in production. I edit and direct shows for major YouTube creators, and I have worked with producers at large production companies and on reality shows. Episodes have pulled 5–6 million views each.", "ab_p2": "Alongside that I make AI series and advertising. I have made <strong style=\"color:#fff;\">100+ seasons</strong> of AI series.", "ab_p3": "I step into a production and speed up its output tenfold. I have done it in creative production for mobile games and in AI series. I have led teams of up to 9 people.", "ab_p4": "Available for project work: series, advertising, creative and production automation.", "st1": "years in production", "st2": "seasons of AI series", "n_sber": "Sber", "n_edit": "Editing", "ed_desc": "Editor & director · 2017–2026", "ed_lead": "I edit and direct YouTube shows: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. The job goes beyond the edit: I develop the format, direct on set and shape the look of each show. I have also made commercials for VK and Rutube.", "ed1": "Show · 6.4M views", "ed1_meta": "Edit · Director", "ed_shoot": "Shoot & edit", "c_label": "Project work", "c_title": "Let us talk about<br>your project.", "close": "✕ &nbsp; Close", "copied": "✓ Copied"}, "es": {"doc_title": "GEOHAX · Productor creativo de IA", "doc_desc": "Productor creativo de IA. Series con IA, publicidad y gráficos: en volumen y a mano.", "hero_sub": "Productor creativo de IA", "scroll": "Desliza", "n_start": "Inicio", "n_series": "Series", "n_ads": "Publicidad", "ads_desc": "Con quién he trabajado", "gen_t": "Generación", "gen_d": "La idea, el guion y el performance son míos. La IA solo lo rueda.", "gr_t": "Gráficos", "gr_d": "Nada de generación. Cada elemento bajo control, cada detalle pulido.", "ig_t": "Juegos", "ig_d": "Anuncios de juegos móviles. Cada uno con su mundo, su interfaz y sus controles.", "ig_meta": "Anuncio con IA · juego móvil", "two": "2 videos", "tbank": "T-Bank", "plati": "Plati po vsemu miru", "n_appr": "Enfoque", "n_about": "Sobre mí", "n_contact": "Contacto", "s1_desc": "Ejemplos de lo que se puede hacer", "s1_lead": "Dramas verticales con IA para Instagram y TikTok. La producción se puede poner en serie. La generación puede ser automática o semiautomática, y de eso depende la calidad. Armo el proceso para cualquier presupuesto.", "ex1": "Ejemplo 1", "ex2": "Ejemplo 2", "ex3": "Ejemplo 3", "ex4": "Ejemplo 4", "ex4_meta": "Serie con IA · drama", "mult_meta": "Animación con IA · romance", "ex1_meta": "Serie con IA · romance", "magnit": "Magnit", "sb_t": "Sber · Anillo inteligente", "sb_n": "Anillo inteligente", "sb_d": "Motion graphics conceptual a medida. Una historia sobre un anillo inteligente, adaptada a cada uno de tres edificios de Moscú. Miles de puntos luminosos forman personas que bostezan, un gráfico del sueño y el propio anillo.", "sb_a": "Simulación en los edificios", "sb_b": "En la vida real", "sb_o": "Cine Oktyabr", "sb_l": "Estadio Luzhniki", "sb_o2": "cine Oktyabr", "sb_b2": "Torre Ostankino", "sb_r": "Filmado en los lugares", "krylya": "Golden Wings", "zameskino": "Cine", "s5_desc": "Por qué funciona", "a1_t": "Un pipeline probado", "a1_d": "Un proceso preciso y probado en volumen: de la idea al video terminado, sin tiempos muertos ni retrabajos.", "a2_t": "Pensado para la retención", "a2_d": "El pipeline está construido en torno al hook rate, el hold rate y el CTR. Los primeros segundos se arman para retener.", "a3_t": "Alcance", "a3_d": "Las series generan alcance en Instagram y TikTok.", "ab_name": "Georgiy Krutskiy &nbsp;/&nbsp; George", "ab_h": "En volumen<br>y a mano.", "ab_p0": "Hoy no basta con un solo video para volverse viral. Para dar con el que despega hacen falta <span class=\"ac\">muchas variaciones</span>, y cada una tiene que ser realmente buena. Por eso construyo <span class=\"ac\">fábricas de contenido</span>: producción masiva de creatividades publicitarias y series. El otro modo es el trabajo a mano: piezas únicas y bien pensadas, donde cada plano se arma para el encargo.", "ab_p1": "8 años en producción. Monto y dirijo programas para grandes creadores de YouTube, y he trabajado con productores en grandes productoras y en reality shows. Los episodios alcanzaron entre 5 y 6 millones de vistas.", "ab_p2": "En paralelo hago series con IA y publicidad. Ya hice <strong style=\"color:#fff;\">más de 100 temporadas</strong> de series con IA.", "ab_p3": "Entro a una producción y multiplico por diez su ritmo de entrega. Ya lo hice en la producción de creatividades para juegos móviles y en series con IA. He dirigido equipos de hasta 9 personas.", "ab_p4": "Disponible para proyectos: series, publicidad, creatividad y automatización de la producción.", "st1": "años en producción", "st2": "temporadas de series con IA", "n_sber": "Sber", "n_edit": "Montaje", "ed_desc": "Editor y director · 2017–2026", "ed_lead": "Monto y dirijo shows para YouTube: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. El trabajo va más allá del montaje: desarrollo el formato, dirijo en el set y defino el lenguaje visual de cada show. También hice comerciales para VK y Rutube.", "ed1": "Show · 6,4 M de vistas", "ed1_meta": "Edición · Dirección", "ed_shoot": "Rodaje y edición", "c_label": "Proyectos", "c_title": "Hablemos de<br>tu proyecto.", "close": "✕ &nbsp; Cerrar", "copied": "✓ Copiado"}};
+const I18N = {"ru": {"doc_title": "GEOHAX · AI-креативный продюсер", "doc_desc": "AI-креативный продюсер. AI-сериалы, реклама и графика: на потоке и вручную.", "hero_sub": "AI-креативный продюсер", "scroll": "Листать", "n_start": "Старт", "n_series": "Сериалы", "n_ads": "Реклама", "ads_desc": "С кем работал", "gen_t": "Генерация", "gen_d": "Идея, сценарий и перформанс мои. Нейросети только снимают.", "gr_t": "Графика", "gr_d": "Никакой генерации. Каждый элемент под контролем, каждая деталь доведена.", "ig_t": "Игры", "ig_d": "Реклама мобильных игр. Под каждую свой мир, интерфейс и управление.", "ig_meta": "AI-реклама · мобильная игра", "ig_l": "Это <span class=\"ac\">контент-завод</span>: потоковое производство креативов для мобильных приложений.", "ig_p": "Ролики здесь как референс. Под любое приложение, игру или другой продукт разработаю пайплайн, по которому креативы создаются в полуавтоматическом режиме.", "ig_n": "От сотен", "ig_nl": "единиц контента в неделю", "s1_br": "Есть хитрый ход: сериал может продвигать бренд. <span class=\"ac\">Продукт встраиваю прямо в сюжет</span>, и он становится частью истории.", "w1_t": "Брать качеством", "w1_d": "Сильная идея и ручная работа, где каждый кадр собран под задачу. Так сделаны <button type=\"button\" class=\"lk\" onclick=\"openModal('zameskino')\">викинги</button> и <button type=\"button\" class=\"lk\" onclick=\"openModal('elvane')\">работы с недвижимостью</button>.", "w2_t": "Брать потоком", "w2_d": "Контент-завод: много вариаций рекламных креативов и сериалов. Так можно проверить больше гипотез и найти ту, что сработает.", "two": "2 ролика", "tbank": "Т-Банк", "plati": "Плати по всему миру", "n_appr": "Подход", "n_about": "Обо мне", "n_contact": "Контакты", "s1_desc": "Примеры того, что можно делать", "s1_lead": "Вертикальные AI-драмы для Instagram и TikTok. Сериалы тоже можно поставить на поток. Генерация бывает автоматической и полуавтоматической, от этого зависит качество. Собираю процесс под любой бюджет.", "ex1": "Пример 1", "ex2": "Пример 2", "ex3": "Пример 3", "ex4": "Пример 4", "ex4_meta": "AI-сериал · драма", "mult_meta": "AI-мульт · романтика", "ex1_meta": "AI-сериал · романтика", "magnit": "Магнит", "sb_t": "Сбер · Умное кольцо", "sb_n": "Умное кольцо", "sb_d": "Концептуальная моушн-графика на заказ. Одна история про умное кольцо, поставленная отдельно под каждое из трёх зданий в Москве. Из тысяч светящихся точек собираются зевающие люди, график сна и само кольцо.", "sb_a": "Макеты на зданиях", "sb_b": "В жизни", "sb_o": "Кинотеатр «Октябрь»", "sb_l": "Стадион «Лужники»", "sb_o2": "кинотеатр «Октябрь»", "sb_b2": "Останкинская башня", "sb_r": "Съёмка на площадках", "krylya": "Золотые Крылья", "zameskino": "Кино", "s5_desc": "Почему это работает", "a1_t": "Отработанный пайплайн", "a1_d": "Точный процесс, проверенный на потоке: от идеи до готового ролика без простоев и переделок.", "a2_t": "Под метрики удержания", "a2_d": "Пайплайн выстроен под hook rate, hold rate и CTR. Первые секунды собираются под удержание.", "a3_t": "Охваты", "a3_d": "Сериалы собирают охваты в Instagram и TikTok.", "ab_name": "Георгий Крутский &nbsp;/&nbsp; George", "ab_h": "На потоке<br>и вручную.", "ab_p0": "Современный маркетинг завязан на гипотезах: проверить нужно <span class=\"ac\">очень много</span>, чтобы одна сработала. Но в какой-то момент нужен именно <span class=\"ac\">качественный контент</span>. Отсюда два подхода, и я делаю и то и другое.", "ab_p1": "8 лет в продакшене. Монтирую и режиссирую шоу для крупных YouTube-блогеров, работал с продюсерами в больших продакшенах и на реалити-шоу. Выпуски набирали по 5–6 миллионов просмотров.", "ab_p2": "Параллельно делаю AI-сериалы и рекламу. Сделал <strong style=\"color:#fff;\">100+ сезонов</strong> AI-сериалов.", "ab_p3": "Захожу в продакшн и ускоряю выпуск в 10 раз. Так было в продакшене мобильных игр и в AI-сериалах. Руководил командами до 9 человек.", "ab_p4": "Беру проектную работу: сериалы, реклама, креатив и автоматизация производства.", "st1": "лет в продакшене", "st2": "сезонов AI-сериалов", "n_sber": "Сбер", "n_edit": "Монтаж", "ed_desc": "Режиссёр монтажа · 2017–2026", "ed_lead": "Монтирую и режиссирую шоу для YouTube: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. Отвечаю не только за монтаж: придумываю формат, работаю на площадке, собираю визуальный язык шоу. Делал рекламные ролики для ВКонтакте и Rutube.", "ed1": "Шоу · 6,4 млн просмотров", "ed1_meta": "Монтаж · режиссура", "ed_shoot": "Съёмка и монтаж", "c_label": "Проектная работа", "c_title": "Обсудим<br>ваш проект.", "close": "✕ &nbsp; Закрыть", "copied": "✓ Скопировано"}, "en": {"doc_title": "GEOHAX · AI Creative Producer", "doc_desc": "AI Creative Producer. AI series, advertising and graphics, at volume and by hand.", "hero_sub": "AI Creative Producer", "scroll": "Scroll", "n_start": "Intro", "n_series": "Series", "n_ads": "Advertising", "ads_desc": "Who I have worked with", "gen_t": "Generation", "gen_d": "The idea, script and performance are mine. AI just shoots it.", "gr_t": "Motion graphics", "gr_d": "No generation. Every element is controlled, every detail polished.", "ig_t": "Games", "ig_d": "Ads for mobile games. Each one gets its own world, interface and controls.", "ig_meta": "AI ad · mobile game", "ig_l": "This is a <span class=\"ac\">content factory</span>: ad creatives for mobile apps, produced at volume.", "ig_p": "The videos here are a reference. For any app, game or other product I can design a pipeline that turns out creatives semi-automatically.", "ig_n": "Hundreds", "ig_nl": "of pieces of content a week, and up", "s1_br": "There is a clever move here: a series can promote a brand. <span class=\"ac\">I write the product into the plot</span>, so it becomes part of the story.", "w1_t": "Win on quality", "w1_d": "A strong idea and hand-made work, with every shot built for the brief. That is how I made the <button type=\"button\" class=\"lk\" onclick=\"openModal('zameskino')\">vikings</button> and the <button type=\"button\" class=\"lk\" onclick=\"openModal('elvane')\">real estate pieces</button>.", "w2_t": "Win on volume", "w2_d": "A content factory: lots of variations of ad creatives and series. That way you test more hypotheses and find the one that works.", "two": "2 videos", "tbank": "T-Bank", "plati": "Plati po vsemu miru", "n_appr": "Approach", "n_about": "About", "n_contact": "Contact", "s1_desc": "Examples of what can be done", "s1_lead": "Vertical AI dramas for Instagram and TikTok. Series can run at volume too. Generation is either automatic or semi-automatic, and that sets the quality. I build the process for any budget.", "ex1": "Example 1", "ex2": "Example 2", "ex3": "Example 3", "ex4": "Example 4", "ex4_meta": "AI series · drama", "mult_meta": "AI animation · romance", "ex1_meta": "AI series · romance", "magnit": "Magnit", "sb_t": "Sber · Smart ring", "sb_n": "Smart ring", "sb_d": "Custom concept motion graphics. One story about a smart ring, staged individually for each of three Moscow buildings. Thousands of glowing dots form yawning people, a sleep chart and the ring itself.", "sb_a": "Building mockups", "sb_b": "In real life", "sb_o": "Oktyabr cinema", "sb_l": "Luzhniki Stadium", "sb_o2": "Oktyabr cinema", "sb_b2": "Ostankino Tower", "sb_r": "Filmed on location", "krylya": "Golden Wings", "zameskino": "Cinema", "s5_desc": "Why it works", "a1_t": "A proven pipeline", "a1_d": "A precise process tested at volume: from idea to finished video without idle time or rework.", "a2_t": "Built for retention", "a2_d": "The pipeline is built around hook rate, hold rate and CTR. The first seconds are crafted to hold attention.", "a3_t": "Reach", "a3_d": "The series pull reach on Instagram and TikTok.", "ab_name": "Georgiy Krutskiy &nbsp;/&nbsp; George", "ab_h": "At volume<br>and by hand.", "ab_p0": "Modern marketing runs on hypotheses: you have to test <span class=\"ac\">a great many</span> for one to work. But at some point what you need is <span class=\"ac\">quality content</span>. That gives two approaches, and I do both.", "ab_p1": "8 years in production. I edit and direct shows for major YouTube creators, and I have worked with producers at large production companies and on reality shows. Episodes have pulled 5–6 million views each.", "ab_p2": "Alongside that I make AI series and advertising. I have made <strong style=\"color:#fff;\">100+ seasons</strong> of AI series.", "ab_p3": "I step into a production and speed up its output tenfold. I have done it in creative production for mobile games and in AI series. I have led teams of up to 9 people.", "ab_p4": "Available for project work: series, advertising, creative and production automation.", "st1": "years in production", "st2": "seasons of AI series", "n_sber": "Sber", "n_edit": "Editing", "ed_desc": "Editor & director · 2017–2026", "ed_lead": "I edit and direct YouTube shows: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. The job goes beyond the edit: I develop the format, direct on set and shape the look of each show. I have also made commercials for VK and Rutube.", "ed1": "Show · 6.4M views", "ed1_meta": "Edit · Director", "ed_shoot": "Shoot & edit", "c_label": "Project work", "c_title": "Let us talk about<br>your project.", "close": "✕ &nbsp; Close", "copied": "✓ Copied"}, "es": {"doc_title": "GEOHAX · Productor creativo de IA", "doc_desc": "Productor creativo de IA. Series con IA, publicidad y gráficos: en volumen y a mano.", "hero_sub": "Productor creativo de IA", "scroll": "Desliza", "n_start": "Inicio", "n_series": "Series", "n_ads": "Publicidad", "ads_desc": "Con quién he trabajado", "gen_t": "Generación", "gen_d": "La idea, el guion y el performance son míos. La IA solo lo rueda.", "gr_t": "Gráficos", "gr_d": "Nada de generación. Cada elemento bajo control, cada detalle pulido.", "ig_t": "Juegos", "ig_d": "Anuncios de juegos móviles. Cada uno con su mundo, su interfaz y sus controles.", "ig_meta": "Anuncio con IA · juego móvil", "ig_l": "Esto es una <span class=\"ac\">fábrica de contenido</span>: producción en volumen de creatividades para apps móviles.", "ig_p": "Los videos de aquí son una referencia. Para cualquier app, juego u otro producto puedo diseñar un pipeline que genere creatividades de forma semiautomática.", "ig_n": "Cientos", "ig_nl": "de piezas de contenido por semana, o más", "s1_br": "Hay una jugada astuta: una serie puede promocionar una marca. <span class=\"ac\">Integro el producto en la trama</span> y pasa a ser parte de la historia.", "w1_t": "Ganar por calidad", "w1_d": "Una idea fuerte y trabajo a mano, con cada plano armado para el encargo. Así hice los <button type=\"button\" class=\"lk\" onclick=\"openModal('zameskino')\">vikingos</button> y los <button type=\"button\" class=\"lk\" onclick=\"openModal('elvane')\">trabajos inmobiliarios</button>.", "w2_t": "Ganar por volumen", "w2_d": "Una fábrica de contenido: muchas variaciones de creatividades y series. Así se prueban más hipótesis y se encuentra la que funciona.", "two": "2 videos", "tbank": "T-Bank", "plati": "Plati po vsemu miru", "n_appr": "Enfoque", "n_about": "Sobre mí", "n_contact": "Contacto", "s1_desc": "Ejemplos de lo que se puede hacer", "s1_lead": "Dramas verticales con IA para Instagram y TikTok. Las series también se pueden producir en volumen. La generación puede ser automática o semiautomática, y de eso depende la calidad. Armo el proceso para cualquier presupuesto.", "ex1": "Ejemplo 1", "ex2": "Ejemplo 2", "ex3": "Ejemplo 3", "ex4": "Ejemplo 4", "ex4_meta": "Serie con IA · drama", "mult_meta": "Animación con IA · romance", "ex1_meta": "Serie con IA · romance", "magnit": "Magnit", "sb_t": "Sber · Anillo inteligente", "sb_n": "Anillo inteligente", "sb_d": "Motion graphics conceptual a medida. Una historia sobre un anillo inteligente, adaptada a cada uno de tres edificios de Moscú. Miles de puntos luminosos forman personas que bostezan, un gráfico del sueño y el propio anillo.", "sb_a": "Simulación en los edificios", "sb_b": "En la vida real", "sb_o": "Cine Oktyabr", "sb_l": "Estadio Luzhniki", "sb_o2": "cine Oktyabr", "sb_b2": "Torre Ostankino", "sb_r": "Filmado en los lugares", "krylya": "Golden Wings", "zameskino": "Cine", "s5_desc": "Por qué funciona", "a1_t": "Un pipeline probado", "a1_d": "Un proceso preciso y probado en volumen: de la idea al video terminado, sin tiempos muertos ni retrabajos.", "a2_t": "Pensado para la retención", "a2_d": "El pipeline está construido en torno al hook rate, el hold rate y el CTR. Los primeros segundos se arman para retener.", "a3_t": "Alcance", "a3_d": "Las series generan alcance en Instagram y TikTok.", "ab_name": "Georgiy Krutskiy &nbsp;/&nbsp; George", "ab_h": "En volumen<br>y a mano.", "ab_p0": "El marketing actual se basa en hipótesis: hay que probar <span class=\"ac\">muchísimas</span> para que una funcione. Pero llega un momento en que hace falta <span class=\"ac\">contenido de calidad</span>. De ahí salen dos enfoques, y yo hago los dos.", "ab_p1": "8 años en producción. Monto y dirijo programas para grandes creadores de YouTube, y he trabajado con productores en grandes productoras y en reality shows. Los episodios alcanzaron entre 5 y 6 millones de vistas.", "ab_p2": "En paralelo hago series con IA y publicidad. Ya hice <strong style=\"color:#fff;\">más de 100 temporadas</strong> de series con IA.", "ab_p3": "Entro a una producción y multiplico por diez su ritmo de entrega. Ya lo hice en la producción de creatividades para juegos móviles y en series con IA. He dirigido equipos de hasta 9 personas.", "ab_p4": "Disponible para proyectos: series, publicidad, creatividad y automatización de la producción.", "st1": "años en producción", "st2": "temporadas de series con IA", "n_sber": "Sber", "n_edit": "Montaje", "ed_desc": "Editor y director · 2017–2026", "ed_lead": "Monto y dirijo shows para YouTube: <a class=\"lk\" href=\"https://www.youtube.com/@exileshow\" target=\"_blank\" rel=\"noopener\">Exile</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dima91gordey\" target=\"_blank\" rel=\"noopener\">Gordey</a>, <a class=\"lk\" href=\"https://www.youtube.com/@usachevshow\" target=\"_blank\" rel=\"noopener\">Usachev Show</a>, <a class=\"lk\" href=\"https://www.youtube.com/@dubrovskiy-syndicate\" target=\"_blank\" rel=\"noopener\">Dubrovsky Syndicate</a>. El trabajo va más allá del montaje: desarrollo el formato, dirijo en el set y defino el lenguaje visual de cada show. También hice comerciales para VK y Rutube.", "ed1": "Show · 6,4 M de vistas", "ed1_meta": "Edición · Dirección", "ed_shoot": "Rodaje y edición", "c_label": "Proyectos", "c_title": "Hablemos de<br>tu proyecto.", "close": "✕ &nbsp; Cerrar", "copied": "✓ Copiado"}};
 let LANG = 'ru';
 function pickLang() {
   const ok = ['ru', 'en', 'es'];
@@ -1589,26 +1618,26 @@ setLang(pickLang(), false);
 // yt: ID ролика на YouTube (приоритет). file: mp4 на этом сайте (пока нет ссылки YouTube).
 // Чтобы перевести ролик на YouTube, достаточно вписать yt: 'ID'.
 const videos = {
-  mult1: { yt: '', file: 'media/mult_1.mp4', poster: 'media/mult_1.jpg', vertical: true, t: 'ex2', m: 'mult_meta' },
-  mult2: { yt: '', file: 'media/mult_2.mp4', poster: 'media/mult_2.jpg', vertical: true, t: 'ex3', m: 'mult_meta' },
-  igra1: { yt: '', file: 'media/igra_kaktus.mp4', poster: 'media/igra_kaktus.jpg', vertical: true, title: 'CRYSTAL KNOCKOUT', m: 'ig_meta' },
-  igra2: { yt: '', file: 'media/igra_yeti.mp4', poster: 'media/igra_yeti.jpg', vertical: true, title: 'YETI SPIN', m: 'ig_meta' },
-  serial4: { yt: '', file: 'media/serial_4.mp4', poster: 'media/serial_4.jpg', vertical: true, t: 'ex4', m: 'ex4_meta' },
-  serial5: { yt: '', file: 'media/serial_5.mp4', poster: 'media/serial_5.jpg', vertical: true, t: 'ex1', m: 'ex1_meta' },
-  magnit:  { yt: '', file: 'media/magnit.mp4',   poster: 'media/magnit.jpg',   vertical: false, t: 'magnit' },
-  elvane:  { yt: '', file: 'media/elvane.mp4', poster: 'media/elvane.jpg', vertical: false, title: 'ELVANE' },
+  mult1: { yt: '', file: 'media/mult_1.mp4', poster: 'media/mult_1.webp', vertical: true, t: 'ex2', m: 'mult_meta' },
+  mult2: { yt: '', file: 'media/mult_2.mp4', poster: 'media/mult_2.webp', vertical: true, t: 'ex3', m: 'mult_meta' },
+  igra1: { yt: '', file: 'media/igra_kaktus.mp4', poster: 'media/igra_kaktus.webp', vertical: true, title: 'CRYSTAL KNOCKOUT', m: 'ig_meta' },
+  igra2: { yt: '', file: 'media/igra_yeti.mp4', poster: 'media/igra_yeti.webp', vertical: true, title: 'YETI SPIN', m: 'ig_meta' },
+  serial4: { yt: '', file: 'media/serial_4.mp4', poster: 'media/serial_4.webp', vertical: true, t: 'ex4', m: 'ex4_meta' },
+  serial5: { yt: '', file: 'media/serial_5.mp4', poster: 'media/serial_5.webp', vertical: true, t: 'ex1', m: 'ex1_meta' },
+  magnit:  { yt: '', file: 'media/magnit.mp4',   poster: 'media/magnit.webp',   vertical: false, t: 'magnit' },
+  elvane:  { yt: '', file: 'media/elvane.mp4', poster: 'media/elvane.webp', vertical: false, title: 'ELVANE' },
   supreme: { yt: 'qZhtvaZexGM', vertical: false, title: 'SUPREME' },
-  zameskino: { yt: '', file: 'media/zameskino.mp4', poster: 'media/zameskino.jpg', vertical: false, t: 'zameskino' },
-  sber_real: { yt: '', file: 'media/sber_real.mp4', poster: 'media/sber_real.jpg', vertical: false, t: 'sb_t' },
-  sber_oktyabr: { yt: '', file: 'media/sber_oktyabr.mp4', poster: 'media/sber_oktyabr.jpg', vertical: false, t: 'sb_o', quiet: true, wide: '3232/288' },
-  sber_maket_luzhniki: { yt: '', file: 'media/sber_maket_luzhniki.mp4', poster: 'media/sber_maket_luzhniki.jpg', vertical: false, t: 'sb_l', quiet: true },
-  sber_maket_bashnya: { yt: '', file: 'media/sber_maket_bashnya.mp4', poster: 'media/sber_maket_bashnya.jpg', vertical: true, t: 'sb_b2', quiet: true },
-  krylya: { yt: '', file: 'media/krylya.mp4', poster: 'media/krylya.jpg', vertical: false, t: 'krylya' },
-  tbank:   { yt: '', file: 'media/particles_tbank.mp4', poster: 'media/particles_tbank_tile.jpg', vertical: false, t: 'tbank', quiet: true },
+  zameskino: { yt: '', file: 'media/zameskino.mp4', poster: 'media/zameskino.webp', vertical: false, t: 'zameskino' },
+  sber_real: { yt: '', file: 'media/sber_real.mp4', poster: 'media/sber_real.webp', vertical: false, t: 'sb_t' },
+  sber_oktyabr: { yt: '', file: 'media/sber_oktyabr.mp4', poster: 'media/sber_oktyabr.webp', vertical: false, t: 'sb_o', quiet: true, wide: '3232/288' },
+  sber_maket_luzhniki: { yt: '', file: 'media/sber_maket_luzhniki.mp4', poster: 'media/sber_maket_luzhniki.webp', vertical: false, t: 'sb_l', quiet: true },
+  sber_maket_bashnya: { yt: '', file: 'media/sber_maket_bashnya.mp4', poster: 'media/sber_maket_bashnya.webp', vertical: true, t: 'sb_b2', quiet: true },
+  krylya: { yt: '', file: 'media/krylya.mp4', poster: 'media/krylya.webp', vertical: false, t: 'krylya' },
+  tbank:   { yt: '', file: 'media/particles_tbank.mp4', poster: 'media/particles_tbank_tile.webp', vertical: false, t: 'tbank', quiet: true },
   edit1:   { yt: '0sgFnoCIMvg', vertical: false, t: 'ed1', m: 'ed1_meta' },
   edit2:   { yt: '60NHIwJPqKE', vertical: false, title: 'Шоу СТУЛЬЧИКИ', m: 'ed_shoot' },
   edit3:   { yt: 'X7_qO-IDr8E', vertical: false, title: 'ПРЯТКИ НА ТАЧКАХ', m: 'ed_shoot' },
-  plati:   { yt: '', file: 'media/particles_plati.mp4', poster: 'media/particles_plati_tile.jpg', vertical: false, t: 'plati', quiet: true },
+  plati:   { yt: '', file: 'media/particles_plati.mp4', poster: 'media/particles_plati_tile.webp', vertical: false, t: 'plati', quiet: true },
 };
 
 // ─── НЕМЫЕ РОЛИКИ: ПРОИГРЫВАНИЕ НА МЕСТЕ ─────────────────────
@@ -1740,7 +1769,9 @@ if (window.matchMedia('(hover: none)').matches) { cursor.style.display = 'none';
 let mx = 0, my = 0, rx = 0, ry = 0;
 cursor.style.opacity = 0; ring.style.opacity = 0;
 document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.opacity = 1; ring.style.opacity = 1; });
+const touch = window.matchMedia('(hover: none)').matches;
 function animCursor() {
+  if (touch) return;  // на телефоне курсора нет, цикл не крутим
   cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
   rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
   ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
@@ -1753,8 +1784,9 @@ document.querySelectorAll('a, button, .side-dot').forEach(el => {
 });
 </script>
 <script>(function(){ var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var o = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting && !calm) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('loadedmetadata', function(){ v.currentTime = +v.dataset.t; }, { once: true }); } v.play().catch(function(){}); } else if (v.src) v.pause(); }); }, { rootMargin: '150px' });
-  document.querySelectorAll('.sb-m video').forEach(function(v){ o.observe(v); }); })();</script>
+  var o = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting && !calm) { if (!v.src) { v.src = v.dataset.src; } v.play().catch(function(){}); } else if (v.src) v.pause(); }); }, { rootMargin: '150px' });
+  var q = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; q.unobserve(e.target); } }); }, { rootMargin: '900px' });  // постеры тоже ленивые
+  document.querySelectorAll('.sb-m video').forEach(function(v){ q.observe(v); o.observe(v); }); })();</script>
 <script>(function(){var n=document.querySelector('nav');if(!n)return;function f(){n.classList.toggle('scrolled',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
